@@ -1,0 +1,47 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css " />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <title>Box</title>
+  </head>
+  <body>
+    <div class="col-1">
+      <div class="box-red" id="box-green"></div>
+      <div class="box-red"></div>
+      <div class="box-red"></div>
+    </div>
+    <div class="col-1">
+      <div class="box-red"></div>
+      <div class="box-red"></div>
+      <div class="box-red"></div>
+    </div>
+    <div class="col-1">
+      <div class="box-red"></div>
+      <div class="box-red"></div>
+      <div class="box-red"></div>
+    </div>
+    <div class="btn">
+      <button class="prev-btn" onclick="prev()">PREVIOUS</button>
+      <button class="next-btn" onclick="next()">NEXT</button>
+    </div>
+    <script>
+      const $boxes = $(".box-red")
+      function next(){
+        const $green =  $("#box-green")
+        const currentGreen = $boxes.index($green)
+        $green.removeAttr("id")
+        const nextGreen = (currentGreen + 1)
+        $boxes.eq(nextGreen).attr("id", "box-green");
+      }
+      function prev(){
+        const $green =  $("#box-green")
+        const currentGreen = $boxes.index($green)
+        $green.removeAttr("id")
+        const nextGreen = (currentGreen - 1 + $boxes.length ) %$boxes.length;
+        $boxes.eq(nextGreen).attr("id", "box-green");
+      }
+    </script>
+  </body>
+</html>
